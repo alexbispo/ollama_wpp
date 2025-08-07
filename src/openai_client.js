@@ -1,0 +1,32 @@
+import OpenAI from 'openai';
+
+const openai = new OpenAI({
+  baseURL: 'http://localhost:11434/v1',
+  apiKey: 'ollama',
+});
+
+export async function openai_chat(model, systemPrompt, history, tools) {
+  const response = await openai.chat.completions.create({
+    model: model,
+    temperature: 0.2,
+    top_p: 0.8,
+    messages: [
+        { role: 'system', content: systemPrompt },
+        ...history
+    ],
+    tools: tools,
+    tool_choice: "auto",
+  });
+
+  console.log("[OpenAI][Chat]:", response);
+
+  if (response.choices[0].message.tool_calls) {
+    console.log("[OpenAI][Chat]:", response.choices[0].message.tool_calls);
+    const fn = response.choices[0].message.tool_calls[0].function;
+    fn.arguments = JSON.parse(fn.arguments);
+    return fn;
+  }
+
+
+  return response.choices[0].message.content;
+}

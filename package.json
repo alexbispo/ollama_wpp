@@ -1,0 +1,21 @@
+{
+  "name": "ollama_wpp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "rm db/*.db & node --experimental-sqlite src/index.js",
+    "dev": "node --inspect --watch --experimental-sqlite src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "ollama": "^0.5.16",
+    "openai": "^5.11.0",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.31.0"
+  }
+}
