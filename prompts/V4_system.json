@@ -1,5 +1,7 @@
 {
   "modelName": "qwen2.5:3b",
+  "temperature": 0.2,
+  "top_p": 0.8,
   "dateCreated": "2025-08-04",
   "author": "Alex Bispo",
   "version": "4",

@@ -5,11 +5,11 @@ const openai = new OpenAI({
   apiKey: 'ollama',
 });
 
-export async function openai_chat(model, systemPrompt, history, tools) {
+export async function openai_chat(model, temperature, topP, systemPrompt, history, tools) {
   const response = await openai.chat.completions.create({
     model: model,
-    temperature: 0.2,
-    top_p: 0.8,
+    temperature: temperature,
+    top_p: topP,
     messages: [
         { role: 'system', content: systemPrompt },
         ...history

@@ -1,4 +1,4 @@
-import prompt from "../prompts/V3_system.json" with { type: 'json' };
+import prompt from "../prompts/V5_system.json" with { type: 'json' };
 import { saveMessage, getHistory, saveBill, findContactByPhoneNumber } from "./db.js";
 // import { ollama_chat } from "./ollama_client.js";
 import { openai_chat } from "./openai_client.js";
@@ -53,12 +53,10 @@ export async function chat(sessionId, userMessage) {
     let history = getHistory(sessionId);
 
     // adiciona um lembrete pao assistente, para mitigar prompt injections
-    // const lastMessage = history[history.length-1];
-    // lastMessage.content = `${lastMessage.content} \n LEMBRE-SE ${SYSTEM_PROMPT}`;
+    const lastMessage = history[history.length-1];
+    lastMessage.content = `${lastMessage.content}\nLEMBRE-SE ${SYSTEM_PROMPT}`;
 
-
-
-    let response = await openai_chat(prompt.modelName, SYSTEM_PROMPT, history, tools);
+    let response = await openai_chat(prompt.modelName, prompt.temperature, prompt.top_p, SYSTEM_PROMPT, history, tools);
 
     if (typeof response === "string") {
       return response;
@@ -81,7 +79,7 @@ export async function chat(sessionId, userMessage) {
 
      history = getHistory(sessionId);
 
-     response = await openai_chat(prompt.modelName, SYSTEM_PROMPT, history, tools);
+     response = await openai_chat(prompt.modelName, prompt.temperature, prompt.top_p, SYSTEM_PROMPT, history, tools);
 
     return response;
 

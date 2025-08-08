@@ -1,5 +1,7 @@
 {
   "modelName": "granite3.3:2b",
+  "temperature": 0.2,
+  "top_p": 0.8,
   "dateCreated": "2025-08-02",
   "author": "Alex Bispo",
   "version": "2",
