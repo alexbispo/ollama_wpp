@@ -85,6 +85,14 @@ export function saveBill(contactId, description, amount, dueDate) {
   db.close();
 }
 
+export function findAllBills() {
+  const db = new DatabaseSync(DB_PATH);
+
+  const sql = db.prepare("SELECT * FROM bills");
+
+  return sql.all();
+}
+
 export function findPendingBills() {
   const db = new DatabaseSync(DB_PATH);
 
@@ -99,6 +107,18 @@ export function findBillById(id) {
   const sql = db.prepare("SELECT * FROM bills WHERE id = ?");
 
   return sql.get(id);
+}
+
+export function findBillCurrentMonth() {
+  const db = new DatabaseSync(DB_PATH);
+
+  const sql = db.prepare(`
+    SELECT 
+      * 
+    FROM bills WHERE strftime('%Y-%m', due_date) = strftime('%Y-%m', 'now')`
+  );
+
+  return sql.all();
 }
 
 export function markBillAsPaid(id) {

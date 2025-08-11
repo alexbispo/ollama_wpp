@@ -5,8 +5,9 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "rm db/*.db & node --experimental-sqlite src/index.js",
-    "dev": "node --inspect --watch --experimental-sqlite src/index.js"
+    "start": "node --experimental-sqlite src/index.js",
+    "dev": "node --inspect --watch --experimental-sqlite src/index.js",
+    "db-drop": "rm db/*.db"
   },
   "keywords": [],
   "author": "",
