@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 const DB_PATH = path.resolve(__dirname, "../db/contacts.db");
 
 
-export function dbSetup() {
+export function dbSetup(phoneNumber = "11912345678", name = "Alex Bispo") {
   // Initialize SQLite database
   const db = new DatabaseSync(DB_PATH);
   console.log(`Setting up database at: ${DB_PATH}`);
@@ -45,7 +45,7 @@ export function dbSetup() {
 
   const insert = db.prepare("INSERT OR IGNORE INTO contacts (phone_number, name) VALUES (?, ?)")
 
-  insert.run("11912345678", "Alex Bispo");
+  insert.run(phoneNumber, name);
 
   db.close();
 

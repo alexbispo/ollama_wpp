@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import readline from 'node:readline';
 import { dbSetup } from "./db.js";
 import { chat } from "./assistant.js";
