@@ -10,66 +10,10 @@ function obterDataHoraAtual() {
   return date.toISOString();
 }
 
-function getTools() {
-  const tools = [
-      {
-        "type": "function",
-        "function": {
-          "name": "criarConta",
-          "description": "Cria um novo registro de conta no banco de dados. Use esta ferramenta para adicionar uma nova conta.",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "nomeConta": {
-                "type": "string",
-                "description": "O nome da conta, por exemplo, 'Conta de Luz' ou 'Aluguel'.",
-              },
-              "valor": {
-                "type": "number",
-                "description": "O valor monetário da conta.",
-              },
-              "dataVencimento": {
-                "type": "string",
-                "description": "A data de vencimento da conta no formato YYYY-MM-DD.",
-              },
-            },
-            "required": ["nomeConta", "valor", "dataVencimento"],
-          },
-        }
-      },
-      {
-        "type": "function",
-        "function": {
-          "name": "consultarContasMesAtual",
-          "description": "Consultar contas com vencimento no mês atual. Use esta ferramenta para consultar contas do mês atual.",
-          "parameters": {
-            "type": "object",
-            "properties": {},
-            "required": [],
-          },
-        }
-      },
-     {
-        "type": "function",
-        "function": {
-          "name": "obterDataHoraAtual",
-          "description": "Consultar data e hora local atual. Use esta ferramenta para consultar a data e hora atual do local do usuário.",
-          "parameters": {
-            "type": "object",
-            "properties": {},
-            "required": [],
-          },
-        }
-      }
-  ];
-
-  return tools;
-}
-
 export async function chat(sessionId, userMessage) {
   console.log(`Enviando uma pergunta para o modelo ${prompt.modelName}, Promp versão ${prompt.version}...`);
 
-  const tools = getTools();
+  const tools = prompt.tools;
 
   try {
     const contact = findContactByPhoneNumber(sessionId);
