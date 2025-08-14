@@ -1,21 +1,26 @@
-import OpenAI from 'openai';
+import OpenAI from "openai";
 
 const openai = new OpenAI({
-  baseURL: process.env.OPENAI_BASE_URL || 'http://localhost:11434/v1',
-  apiKey: process.env.OPENAI_API_KEY || 'ollama',
+  baseURL: process.env.OPENAI_BASE_URL || "http://localhost:11434/v1",
+  apiKey: process.env.OPENAI_API_KEY || "ollama",
 });
 
-export async function openai_chat(model, temperature, topP, systemPrompt, history, tools) {
+export async function openai_chat(
+  model,
+  temperature,
+  topP,
+  systemPrompt,
+  history,
+  tools,
+  isUseTool
+) {
   const response = await openai.chat.completions.create({
     model: model,
     temperature: temperature,
     top_p: topP,
-    messages: [
-        { role: 'system', content: systemPrompt },
-        ...history
-    ],
+    messages: [{ role: "system", content: systemPrompt }, ...history],
     tools: tools,
-    tool_choice: "auto",
+    tool_choice: isUseTool ? "auto" : "none",
   });
 
   console.log("[OpenAI][Chat]:", response);
@@ -26,7 +31,6 @@ export async function openai_chat(model, temperature, topP, systemPrompt, histor
     fn.arguments = JSON.parse(fn.arguments);
     return fn;
   }
-
 
   return response.choices[0].message.content;
 }

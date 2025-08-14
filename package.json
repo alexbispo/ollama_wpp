@@ -8,7 +8,10 @@
     "start": "node --experimental-sqlite src/wpp.js",
     "start:cli": "node --experimental-sqlite src/index.js",
     "dev": "node --inspect --watch --experimental-sqlite src/index.js",
-    "db-drop": "rm db/*.db"
+    "db-drop": "rm db/*.db",
+    "format": "prettier --write \"src/**/*.js\"",
+    "lint": "eslint \"src/**/*.js\"",
+    "lint:fix": "eslint \"src/**/*.js\" --fix"
   },
   "keywords": [],
   "author": "",
@@ -19,5 +22,11 @@
     "openai": "^5.11.0",
     "qrcode-terminal": "^0.12.0",
     "whatsapp-web.js": "^1.31.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.33.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-node": "^11.1.0",
+    "prettier": "^3.6.2"
   }
 }
