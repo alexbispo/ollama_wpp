@@ -97,3 +97,5 @@ __sapper__/
 # whatsapp-web.js files
 .wwebjs_auth/
 .wwebjs_cache/
+
+s_notes.md
