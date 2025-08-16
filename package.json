@@ -9,7 +9,7 @@
     "start:cli": "node --experimental-sqlite src/index.js",
     "start:tlg": "node --experimental-sqlite src/telegram.js",
     "dev": "node --inspect --watch --experimental-sqlite src/index.js",
-    "db-drop": "rm db/*.db",
+    "db:drop": "rm db/*.db",
     "format": "prettier --write \"src/**/*.js\"",
     "lint": "eslint \"src/**/*.js\"",
     "lint:fix": "eslint \"src/**/*.js\" --fix"

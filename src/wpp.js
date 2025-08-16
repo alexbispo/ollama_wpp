@@ -1,36 +1,40 @@
-import 'dotenv/config';
-import pkg from 'whatsapp-web.js';
+import "dotenv/config";
+import pkg from "whatsapp-web.js";
 const { Client, LocalAuth } = pkg;
-import qrcode from 'qrcode-terminal';
-import { dbSetup } from './db.js';
-import { chat } from './assistant.js';
+import qrcode from "qrcode-terminal";
+import { dbSetup } from "./db.js";
+import { chat } from "./assistant.js";
 
 // Usando 'LocalAuth' para salvar a sessão e não precisar escanear o QR Code toda vez
 const client = new Client({
-    authStrategy: new LocalAuth(),
-    puppeteer: { headless: true, args: ["--no-sandbox"] },
+  authStrategy: new LocalAuth(),
+  puppeteer: { headless: true, args: ["--no-sandbox"] },
 });
 
-console.log('Iniciando o cliente...');
+console.log("Iniciando o cliente...");
 
 // Evento disparado quando o QR Code é gerado
-client.on('qr', (qr) => {
-    console.log('QR Code recebido, escaneie com seu celular:');
-    // Gera o QR Code para ser exibido no terminal
-    qrcode.generate(qr, { small: true });
+client.on("qr", (qr) => {
+  console.log("QR Code recebido, escaneie com seu celular:");
+  // Gera o QR Code para ser exibido no terminal
+  qrcode.generate(qr, { small: true });
 });
 
 // Evento disparado quando o cliente está autenticado e pronto para uso
-client.on('ready', () => {
-  console.log('Cliente está pronto e conectado!');
+client.on("ready", () => {
+  console.log("Cliente está pronto e conectado!");
   // Garante que o banco de dados seja configurado ao iniciar o bot
-  dbSetup(process.env.ADMIN_PHONE, process.env.ADMIN_NAME);
+  dbSetup(process.env.ADMIN_SESSION_ID, process.env.ADMIN_NAME);
 });
 
 // Evento principal: disparado toda vez que uma nova mensagem é recebida
-client.on('message_create', async (message) => {
+client.on("message_create", async (message) => {
   // Ignora mensagens de status ou de grupos para evitar loops
-  if (message.from === 'status@broadcast' || message.isStatus || message.from.endsWith('@g.us')) {
+  if (
+    message.from === "status@broadcast" ||
+    message.isStatus ||
+    message.from.endsWith("@g.us")
+  ) {
     return;
   }
 

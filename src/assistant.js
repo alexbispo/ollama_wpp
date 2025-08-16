@@ -3,7 +3,7 @@ import {
   saveMessage,
   getHistory,
   saveBill,
-  findContactByPhoneNumber,
+  findContactBysessionId,
   findBillCurrentMonth,
 } from "./db.js";
 // import { ollama_chat } from "./ollama_client.js";
@@ -86,7 +86,7 @@ export async function chat(sessionId, userMessage) {
   );
 
   try {
-    const contact = findContactByPhoneNumber(sessionId);
+    const contact = findContactBysessionId(sessionId);
     if (!contact) {
       return "Desculpe, o seu contato não está cacadstrado.";
     }

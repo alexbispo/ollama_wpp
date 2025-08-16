@@ -7,14 +7,14 @@ const __dirname = path.dirname(__filename);
 
 const DB_PATH = path.resolve(__dirname, "../db/contacts.db");
 
-export function dbSetup(phoneNumber = "11912345678", name = "Alex Bispo") {
+export function dbSetup(sessionId = "11912345678", name = "Mozart") {
   // Initialize SQLite database
   const db = new DatabaseSync(DB_PATH);
   console.log(`Setting up database at: ${DB_PATH}`);
 
   db.exec(`CREATE TABLE IF NOT EXISTS contacts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    phone_number TEXT UNIQUE,
+    session_id TEXT UNIQUE,
     name TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -34,7 +34,7 @@ export function dbSetup(phoneNumber = "11912345678", name = "Alex Bispo") {
     FOREIGN KEY (contact_id) REFERENCES contacts(id)
   )`);
 
-  db.exec(`CREATE TABLE IF NOT EXISTS historico_chat (
+  db.exec(`CREATE TABLE IF NOT EXISTS history_chats (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     session_id TEXT NOT NULL,
     role TEXT NOT NULL,
@@ -43,33 +43,33 @@ export function dbSetup(phoneNumber = "11912345678", name = "Alex Bispo") {
   );`);
 
   const insert = db.prepare(
-    "INSERT OR IGNORE INTO contacts (phone_number, name) VALUES (?, ?)"
+    "INSERT OR IGNORE INTO contacts (session_id, name) VALUES (?, ?)"
   );
 
-  insert.run(phoneNumber, name);
+  insert.run(sessionId, name);
 
   db.close();
 
   console.log("Database setup complete.");
 }
 
-export function saveContact(phonenumber, name) {
+export function saveContact(sessionId, name) {
   const db = new DatabaseSync(DB_PATH);
   const insert = db.prepare(
-    "INSERT INTO contacts (phone_number, name) VALUES (?, ?)"
+    "INSERT INTO contacts (session_id, name) VALUES (?, ?)"
   );
 
-  insert.run(phonenumber, name);
+  insert.run(sessionId, name);
 
   db.close();
 }
 
-export function findContactByPhoneNumber(phoneNumber) {
+export function findContactBysessionId(sessionId) {
   const db = new DatabaseSync(DB_PATH);
 
-  const sql = db.prepare("SELECT * FROM contacts WHERE phone_number = ?");
+  const sql = db.prepare("SELECT * FROM contacts WHERE session_id = ?");
 
-  return sql.get(phoneNumber);
+  return sql.get(sessionId);
 }
 
 export function saveBill(contactId, description, amount, dueDate) {
@@ -147,7 +147,7 @@ export function saveMessage(sessionId, role, content) {
   const db = new DatabaseSync(DB_PATH);
 
   const stmt = db.prepare(
-    "INSERT INTO historico_chat (session_id, role, content) VALUES (?, ?, ?)"
+    "INSERT INTO history_chats (session_id, role, content) VALUES (?, ?, ?)"
   );
   stmt.run(sessionId, role, content);
   console.log(
@@ -165,7 +165,7 @@ export function getHistory(sessionId) {
     `[Memória]: Buscando histórico para sessão ${sessionId} com janela de ${WINDOW_SIZE} mensagens.`
   );
   const stmt = db.prepare(
-    "SELECT role, content FROM historico_chat WHERE session_id = ? ORDER BY timestamp DESC LIMIT ?"
+    "SELECT role, content FROM history_chats WHERE session_id = ? ORDER BY timestamp DESC LIMIT ?"
   );
 
   const messages = stmt.all(sessionId, WINDOW_SIZE);
@@ -180,7 +180,7 @@ export function getHistory(sessionId) {
 // module.exports = {
 //   dbSetup,
 //   saveContact,
-//   findContactByPhoneNumber,
+//   findContactBysessionId,
 //   saveBill,
 //   findPendingBills,
 //   markBillAsPaid,
