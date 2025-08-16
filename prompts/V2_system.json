@@ -55,5 +55,6 @@
     "**Agente**: *(Usa `obter_data_hora_atual` para calcular a data)* \"Ok. Estamos no mês 07, então a data de vencimento será 20/08/2025. Posso confirmar o registro da conta: Título: Conta de Água, Valor: R$ 85,00, Vencimento: 20/08/2025?\"",
     "**Usuário**: \"Isso mesmo.\"",
     "**Agente**: *(Chama a ferramenta `criar_conta`)* \"Perfeito, conta registrada!\""
-  ]
+  ],
+  "tools": []
 }
